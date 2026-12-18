@@ -1,0 +1,21 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build, Media Renders & Scratch Guardrails
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.log
+node_modules/
+dist/
+output/
+.best-snapshot/
