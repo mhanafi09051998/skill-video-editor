@@ -50,3 +50,13 @@ Every rule below was empirically verified across 16 render iterations (`V1-V16`)
 - **True Linear Exposure Modulation:** `ACESFilmicToneMapping` flattens modest scene-light dips. Pass `uExposure` (`0.56` during pre-strike vacuum, `1.22` at impact) into the post-processing `ShaderPass` and multiply `col *= uExposure` BEFORE highlight rolloff.
 - **Portrait 9:16 Frustum Shockwave Math:** In `1080x1920` (`aspect = 0.5625`), maximum corner radius from flare center is only `r_corner ~ 0.644`. Keep expanding Mach `waveR` bounded to `mix(0.03, 0.74, pow(uShockProgress, 0.76))` over `~2.5s` so the compression front stays visibly inside the frame through `3.65s`.
 - **Single Sharp Wavefront:** Use ONE steep asymmetric Mach crest (`dFront >= 0 ? exp(-pow(dFront * 74.0, 2.0)) : exp(-pow(dFront * 24.0, 2.0))`) + subtle rarefaction wake. Do NOT add concentric `echoBand` double-rings, sinusoidal angular jelly modulation (`angMod`), or aggressive RGB dispersion at the wavefront (which causes orange ridge rim halos).
+
+---
+
+## 6. One-Shot World Continuity & Anti-Primitive Rules (V15 `9.39` Standard)
+See [one-shot-architecture.md](./one-shot-architecture.md) for the full architecture and `camKeys` pattern. Key shader/geometry guardrails empirically confirmed across `petir-threejs-video` (`V15: 9.39/10`) vs `ai-explainer-threejs` (`v5: 7.03/10`):
+- **One Persistent World:** Never toggle disconnected `stage-*.js` modules via `visible` or `beatEnvelope` opacity fades. Place narrative beats as connected physical zones inside one environment illuminated by shared sky, fog, and bounce lights.
+- **No Voxel Sky Stars:** Never write `hash(floor(dir * N))` on sky domes (renders flat grey square/triangle pixels). Use soft circular Gaussian `Points` shaders (`exp(-r2 * 5.2)`).
+- **No Hero `flatShading` or Unlit Primitives:** Avoid `flatShading: true` on hero spheres/crystals, solid black disc platforms, matte toy torus rings, or hard-edged soap-bubble halo spheres. Use high-segment PBR/Fresnel shaders + additive soft glow sprites.
+- **Portrait Frustum Verification:** Always compute `halfWidth = dist * tan(fov/2) * aspect` before setting orbital/structure radii so zero hero elements clip left/right or intrude behind `#hero-header` or `#caption-box`.
+- **World-Space Card Z-Order:** If showing labeled cards/nodes in 3D space, set `depthWrite: true` and higher `renderOrder` on cards while offsetting connector tubes behind the card plane so lines never slice over readable text.

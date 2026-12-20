@@ -6,7 +6,8 @@ Short-form viewers decide within **0.5 seconds** whether to swipe away. Every fr
 
 ## 1. Retention Pacing & Beat Architecture
 - **0.5s Cold Open (Zero Dead Lead-In):** Start audio narration (`~0.18-0.22s`) and visual motion immediately inside active tension (e.g., internal sheet lightning + sub-bass whoosh). Never open with a fade-in from black or static title card.
-- **Pattern Interrupts Every 1.0s to 1.8s:** Shift camera distance, lighting mood, or physical action on tight beats:
+- **One-Shot Continuity (Never Slide Videos):** Deliver pattern interrupts through unbroken camera movement, lighting shifts, and physical world state evolution inside **one persistent 3D environment** (see [one-shot-architecture.md](./one-shot-architecture.md)). For 30s-60s explainers, fly the camera smoothly across connected physical zones in one shared world instead of crossfading isolated `stage-*.js` slides.
+- **Pattern Interrupts Every 1.0s to 1.8s (5s) or 6-10s Zone Arc (60s):** Shift camera distance, lighting mood, or physical action on tight beats:
   1. `0.00s-0.55s`: Cold open sheet-lightning hook + brisk push-in.
   2. `0.55s-1.85s`: Escalating physical build-up (staggered corona discharge + descending stepped leader + tension audio riser).
   3. `1.85s-2.12s`: **`220ms` Silence Vacuum + Camera Exposure Drop** (`uExposure = 0.56`, tightened vignette) right before the drop so the impact feels 3x heavier.
@@ -29,7 +30,8 @@ To avoid visual fatigue and avoid looking like an automated slide template, enfo
 3. **Word-by-Word Kinetic Subtitles (`#caption-box`):**
    - Placed at `bottom: 24cqw` (`left: 8cqw; right: 8cqw`), safely above TikTok/Reels/Shorts bottom UI bars, captions, and right-side action buttons (`like/comment/share`).
    - **2 to 4 words per phrase**, borderless cinema typography (`font-size: 4.5cqw; font-weight: 800`), **no solid box cards or heavy CSS blur**.
-   - Highlight the spoken active word cleanly (e.g., scale `1.07` + accent `#f5b041` amber or `#5cc8ff` cyan), and **hold the final keyword highlight active through the closing frame (`5.0s`)** so late-frame viewers still land cleanly on the punchline.
+   - Keep `gap: 0.65cqw 1.85cqw;`, `max-width: 82cqw;`, and `text-wrap: balance;` on `#caption-text` plus `margin: 0 0.25cqw;` on `.kw.is-active` so scaled active words never pinch neighboring text. Mount new phrases immediately at `opacity: 0.92 -> 1.0` (never fade from `0`, which breaks WCAG AA mid-transition).
+   - Highlight the spoken active word cleanly (e.g., scale `1.07` + accent `#f5b041` amber or `#5cc8ff` cyan), and **hold the final keyword highlight active through the closing frame** so late-frame viewers still land cleanly on the punchline.
 
 ---
 
